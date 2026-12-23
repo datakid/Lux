@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden}iframe{border:0;width:100%;height:100%}</style></head>
+<body><iframe id="f"></iframe>
+<script>
+localStorage.setItem('lxos', JSON.stringify({ version:2, theme:'dark', accent:'amber', wallpaper:'mesh-1', recents:[{id:'files',count:3,lastUsed:Date.now()-7200000}] }));
+sessionStorage.setItem('lxos:booted','1');
+const f = document.getElementById('f');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const press = (d, o) => d.dispatchEvent(new d.defaultView.KeyboardEvent('keydown', { bubbles:true, cancelable:true, ...o }));
+f.onload = async () => {
+  const w = f.contentWindow, d = f.contentDocument;
+  w.addEventListener('error', e => console.error('APP ERROR', e.message));
+  w.addEventListener('unhandledrejection', e => console.error('APP REJECTION', String(e.reason)));
+  await wait(600);
+  const rows = d.querySelectorAll('.app-row');
+  rows[1].click(); await wait(900);
+  press(d, { key:'3', code:'Digit3', altKey:true }); await wait(900);
+  const count = () => d.querySelectorAll('.win:not(.is-minimized)').length;
+  console.log('open two', count());
+  press(d, { key:'ArrowLeft', code:'ArrowLeft', ctrlKey:true, altKey:true }); await wait(700);
+  let r = d.querySelector('.win.is-focused').getBoundingClientRect();
+  console.log('snap left', Math.round(r.left), Math.round(r.width), w.innerWidth);
+  press(d, { key:'ArrowDown', code:'ArrowDown', ctrlKey:true, altKey:true }); await wait(700);
+  press(d, { key:'m', code:'KeyM', altKey:true }); await wait(700);
+  console.log('after minimise', count());
+  press(d, { key:'3', code:'Digit3', altKey:true }); await wait(700);
+  console.log('after restore', count(), d.querySelector('.win.is-focused').getAttribute('aria-label'));
+  press(d, { key:'w', code:'KeyW', altKey:true }); await wait(600);
+  console.log('after close', d.querySelectorAll('.win').length);
+  press(d, { key:'z', code:'KeyZ', ctrlKey:true }); await wait(600);
+  console.log('after undo', d.querySelectorAll('.win').length);
+  const bar = d.querySelector('.win.is-focused .win-bar');
+  const b = bar.getBoundingClientRect();
+  const pt = (t, x, y) => bar.dispatchEvent(new w.PointerEvent(t, { bubbles:true, pointerId:1, pointerType:'mouse', button:0, clientX:x, clientY:y }));
+  pt('pointerdown', b.left+80, b.top+20); pt('pointermove', b.left+180, b.top+70); await wait(60); pt('pointerup', b.left+180, b.top+70); await wait(500);
+  const b2 = bar.getBoundingClientRect();
+  console.log('drag moved', Math.round(b2.left-b.left), Math.round(b2.top-b.top));
+  await wait(5500);
+  console.log('CHECK DONE');
+  document.body.dataset.done = '1';
+};
+f.src = 'index.html?dev';
+</script></body></html>

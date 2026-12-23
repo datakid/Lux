@@ -1,29 +1,58 @@
-# Lx Workspace
+# Lux
 
-Window manager, command palette and dock for seven tools, in the browser. Each tool opens in its own window.
+A keyboard-first workspace for seven web tools: windows, tabs, a command palette and a dock, in the browser. Formerly Lx Workspace, imported from [datakid/Lx-Workspace](https://github.com/datakid/Lx-Workspace) at commit `6f32b33`.
 
-## What it does
+## Identity
 
-- Opens the tools Form, Dashboard, Compare, Files, Protocols, List and Calculator in windows that can be moved, snapped, minimised, maximised and closed.
-- Opens a tool in a new window, adds it as a tab to the current window, or opens it in the browser skipping the preview.
-- Searches apps and commands with Ctrl+K. Alt+1 to Alt+7 open the tools, Ctrl+Enter opens a new window, Ctrl+Shift+Enter adds a tab, Alt+Enter opens in the browser, Alt+W closes a window, Ctrl+Shift+L toggles the theme and Ctrl+/ lists the shortcuts.
-- Settings: system, light or dark theme, accent colour, three wallpapers, a 12-hour clock, reduce transparency, reduce motion, and a workspace reset.
-- Keeps the layout and settings in `localStorage` under `lxos`.
+Lux is the unit for light landing on a surface, and its symbol is lx. Light means attention throughout the interface:
 
-## What it does not do
+- The mark is an L holding a quarter of light.
+- Every app icon has one part that lights up while the app is open.
+- The focused window catches light on its title bar. Other windows are unlit.
+- The wallpaper is light falling on a wall. Its angle follows the time of day.
 
-- It does not contain the tools. Each window frames the tool's own site, so a site that refuses to be framed can only be opened in the browser.
-- The list of seven tools is fixed in `index.html`.
-- It has no accounts or sync.
+## Features
 
-## Network and install
+- Open, move, resize, snap, tile, minimise, maximise and close windows, with undo for closing and merging.
+- Drag a window onto another title bar to merge them as tabs. Form refuses to merge or detach because reloading it would lose typed input.
+- Search with Ctrl+K or ⌘K. Results depend on context: other open windows first, then actions for the current window. Unavailable commands are hidden.
+- `>` searches commands only and `/` searches apps only. A web address opens in the browser.
+- Settings for theme, light colour, wallpaper, 12-hour clock, transparency and motion.
+- Windows and settings are restored on the next visit.
 
-Calls each tool's own site when its window opens, and nothing else. It loads no fonts or libraries. Installable (PWA); works offline after the first load, except for the tools themselves.
+## Entry paths
 
-## Built with
+- `index.html` opens the workspace.
+- `?open=<id>` opens an app. Ids: `form`, `dashboard`, `compare`, `files`, `protocols`, `list`, `calculator`.
+- `?dev` logs window-state warnings to the console.
 
-One HTML file, a web manifest and a service worker. There is no build step, no framework and no libraries.
+## Files
 
-## Run locally
+| Path | Role |
+| --- | --- |
+| `css/lux.css` | All styles and theme values |
+| `js/catalog.js` | Apps, commands and shared helpers. Add or change apps here |
+| `js/store.js` | Saved state and appearance |
+| `js/motion.js` | Spring animations |
+| `js/ui.js` | Menus, overlays, focus handling |
+| `js/embed.js` | App iframes and their messages |
+| `js/windows.js` | Window manager |
+| `js/dock.js`, `js/palette.js`, `js/home.js`, `js/menus.js`, `js/panels.js` | Interface parts |
+| `js/main.js` | Startup and keyboard shortcuts |
+| `sw.js` | Offline cache. Add new files to its list |
 
-Serve the folder with any static file server. The service worker needs an origin, so opening `index.html` from disk does not register it.
+There is no build step, framework or library. The Geist font is served from `fonts/`.
+
+## Storage
+
+State is kept in `localStorage` under `lxos`, the same key and format as the original, so existing layouts carry over on the same origin. There are no accounts, sync or database.
+
+## Limits
+
+- Each window shows the tool's own site. A site that refuses to be framed can only be opened in the browser.
+- Merging or detaching a tab reloads that app.
+- Lux shortcuts pause while the keyboard is inside an app.
+
+## Status
+
+Not deployed. No public URL yet.
