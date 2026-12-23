@@ -1,5 +1,4 @@
-# Lx Workspace
-
+# Lux
 Window manager, command palette and dock for seven tools, in the browser. Each tool opens in its own window.
 
 ## What it does
