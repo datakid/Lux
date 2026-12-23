@@ -1,0 +1,20 @@
+{
+  "name": "Lux",
+  "short_name": "Lux",
+  "description": "A keyboard-first workspace that keeps your tools in one well-lit place.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0F1012",
+  "theme_color": "#0F1012",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Form", "url": "./?open=form", "icons": [{ "src": "icon.svg", "sizes": "any" }] },
+    { "name": "Dashboard", "url": "./?open=dashboard", "icons": [{ "src": "icon.svg", "sizes": "any" }] },
+    { "name": "Compare", "url": "./?open=compare", "icons": [{ "src": "icon.svg", "sizes": "any" }] },
+    { "name": "Files", "url": "./?open=files", "icons": [{ "src": "icon.svg", "sizes": "any" }] }
+  ]
+}
